@@ -1,6 +1,6 @@
 import {type IPv6, LINKTYPE_RAW, readPacket} from '../lib/index.js';
 import {Buffer} from 'node:buffer';
-import assert from 'node:assert';
+import assert from 'node:assert/strict';
 import {hex} from './utils.ts';
 import {test} from 'node:test';
 

@@ -4,8 +4,9 @@
     "lcov"
   ],
   "exclude": [
+    ".ncurc.js",
+    "lib/**",
     "eslint.config.js",
-    "tsdown.config.js",
     "typedoc.config.cjs",
     "src/types.ts",
     "**/test/**",

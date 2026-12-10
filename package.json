@@ -7,7 +7,7 @@
     "lib/*"
   ],
   "type": "module",
-  "keywords": [],
+  "keywords": ["packet", "decoder"],
   "author": "Joe Hildebrand <joe-github@cursive.net>",
   "license": "MIT",
   "repository": {
@@ -21,31 +21,33 @@
   "scripts": {
     "clean": "rm -rf coverage docs lib",
     "lint": "eslint .",
-    "pretest": "tsdown --sourcemap",
-    "test": "c8 node --enable-source-maps --test",
+    "pretest": "tsc --inlineSourceMap",
+    "test": "c8 node --enable-source-maps --test test/*.test.ts",
+    "posttest": "tsc",
     "docs": "typedoc",
-    "ts": "tsdown",
-    "build": "npm run ts && npm run test && npm run lint && npm run docs && npm pack --dry-run"
+    "ts": "tsc",
+    "build": "npm run test && npm run lint && npm run docs && npm pack --dry-run"
   },
   "dependencies": {
     "@leichtgewicht/ip-codec": "2.0.5",
-    "dataview-stream": "2.0.5"
+    "dataview-stream": "2.0.7"
   },
   "devDependencies": {
-    "@cto.af/eslint-config": "6.2.5",
-    "@cto.af/pcap-ng-parser": "3.0.2",
-    "@eslint/markdown": "7.5.1",
-    "@fast-csv/parse": "5.0.5",
-    "@types/node": "25.3.5",
-    "eslint": "10.0.3",
-    "eslint-plugin-jsdoc": "62.7.1",
-    "superc8": "^12.2.4",
-    "tsdown": "^0.21.1",
-    "typedoc": "0.28.17",
-    "typescript": "5.9.3",
-    "typescript-eslint": "8.56.1"
+    "@cto.af/eslint-config": "7.0.6",
+    "@cto.af/ncurc": "~0.0.3",
+    "@cto.af/pcap-ng-parser": "3.0.3",
+    "@eslint/markdown": "9.0.0",
+    "@fast-csv/parse": "5.0.8",
+    "@types/node": "26.6.11",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "10.16.0",
+    "eslint-plugin-jsdoc": "65.6.3",
+    "superc8": "^12.7.0",
+    "typedoc": "0.28.20",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "8.74.0"
   },
-  "packageManager": "pnpm@10.31.0",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=20"
   }
