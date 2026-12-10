@@ -1,13 +1,16 @@
 {
   "name": "network-packets",
-  "version": "0.0.2",
+  "version": "1.0.0",
   "decription": "",
   "main": "lib/index.js",
   "files": [
     "lib/*"
   ],
   "type": "module",
-  "keywords": ["packet", "decoder"],
+  "keywords": [
+    "packet",
+    "decoder"
+  ],
   "author": "Joe Hildebrand <joe-github@cursive.net>",
   "license": "MIT",
   "repository": {
