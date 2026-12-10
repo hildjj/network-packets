@@ -18,7 +18,8 @@ interface EthernetTemp {
 }
 
 const TAG_ETHERTYPES = new Set<string | number>([
-  DOT1Q_ETHERTYPE, QINQ_ETHERTYPE,
+  DOT1Q_ETHERTYPE,
+  QINQ_ETHERTYPE,
 ]);
 
 /**

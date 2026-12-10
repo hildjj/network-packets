@@ -2,7 +2,7 @@ import {type IPv4, LINKTYPE_NULL, LINKTYPE_RAW, readPacket} from '../lib/index.j
 import {PCAPNGParser} from '@cto.af/pcap-ng-parser';
 import {Readable} from 'node:stream';
 import type {ReadableStream} from 'node:stream/web';
-import assert from 'node:assert';
+import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {hex} from './utils.ts';
 import {test} from 'node:test';
@@ -22,6 +22,7 @@ function readFile(s: ReadableStream, _fn: string): Promise<[number, number]> {
       })
       .on('data', d => {
         try {
+          // @ts-expect-error TODO: remember why I did it this way.
           readPacket(d.data, p.interfaces[d.interfaceId].linkType);
           count++;
         } catch (_e) {

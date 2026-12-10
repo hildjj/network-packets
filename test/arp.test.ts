@@ -1,5 +1,5 @@
 import {LINKTYPE_ETHERNET, readPacket} from '../lib/index.js';
-import assert from 'node:assert';
+import assert from 'node:assert/strict';
 import {hex} from './utils.ts';
 import {test} from 'node:test';
 

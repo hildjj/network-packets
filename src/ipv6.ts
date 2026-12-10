@@ -5,9 +5,8 @@ import {decode as ipDecode} from '@leichtgewicht/ip-codec';
 
 export const IPV6_ETHERTYPE = 0x86dd;
 
-const IPV6_EXTENSIONS = new Set([
-  0, 43, 44, 50, 51, 60, 135, 139, 140, 253, 254,
-]);
+const IPV6_EXTENSIONS =
+  new Set([0, 43, 44, 50, 51, 60, 135, 139, 140, 253, 254]);
 
 export interface IPv6 {
   type: 'ipv6';
